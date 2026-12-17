@@ -219,7 +219,9 @@ public class DownloadByNewJsonQueryDatabaseAction extends AbstractDownloadDataba
 				
 				queryObjectProvider = new QueryObjectProvider(getDatabaseSession(), getBimServer(), secondQuery, Collections.singleton(roid), packageMetaData);
 				
-				LOGGER.debug(converter.toJson(secondQuery).toString());
+				if (LOGGER.isDebugEnabled()) {
+					LOGGER.debug(converter.toJson(secondQuery).toString());
+				}
 				
 				next = queryObjectProvider.next();
 				while (next != null) {
